@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Project Recovery</title>
+<style>
+    body {
+        background: radial-gradient(#050505, #000);
+        color:#00ffcc;
+        font-family: monospace;
+        text-align:center;
+        padding-top:60px;
+        animation: noise 0.2s infinite;
+    }
+    
+    @keyframes noise {
+        0% {filter: contrast(120%) brightness(90%);}
+        50% {filter: contrast(150%) brightness(110%);}
+        100% {filter: contrast(120%) brightness(90%);}
+    }
+    
+    .glitch {
+        font-size:2.5em;
+        animation: glitch 1s infinite;
+    }
+    
+    @keyframes glitch {
+        0% {text-shadow: 2px 0 red;}
+        50% {text-shadow: -2px 0 cyan;}
+        100% {text-shadow: 2px 0 red;}
+    }
+    
+    .files {
+        display:flex;
+        justify-content:center;
+        gap:20px;
+        flex-wrap:wrap;
+    }
+    
+    .files div {
+        text-align:center;
+    }
+    
+    .files img {
+        width:220px;
+        filter: grayscale(100%);
+        transition:0.3s;
+    }
+    
+    .files img:hover {
+        filter:none;
+        transform: scale(1.05);
+    }
+    
+    .filename {
+        margin-top:6px;
+        font-size:14px;
+        opacity:0.7;
+    }
+    </style>    
+</head>
+<body>
+
+<div class="glitch">PROJECT FILES CORRUPTED</div>
+<p>Recovered fragments below. Some contain paths.</p>
+
+<div class="files">
+    <div>
+      <img src="images/Image1.png">
+      <div class="filename" data-name="Image1.png"></div>
+    </div>
+    <div>
+      <img src="images/Image2.jpg">
+      <div class="filename" data-name="Image2.jpg"></div>
+    </div>
+    <div>
+      <img src="images/Image3.jpg">
+      <div class="filename" data-name="Image3.jpg"></div>
+    </div>
+  </div>  
+
+<!-- Sometimes folders live in clouds -->
+
+<p class="hint">Nothing is fully visible.</p>
+<script>
+    const glitchChars = "!@#$%^&*()_+=<>?/";
+    
+    function corrupt(text) {
+      return text.split("").map(c =>
+        Math.random() < 0.3 ? glitchChars[Math.floor(Math.random()*glitchChars.length)] : c
+      ).join("");
+    }
+    
+    setInterval(() => {
+      document.querySelectorAll(".filename").forEach(el => {
+        const real = el.dataset.name;
+        el.textContent = corrupt(real);
+      });
+    }, 200);
+    </script>    
+</body>
+</html>
